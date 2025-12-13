@@ -1,0 +1,12 @@
+{
+  "dns": [
+    { "name": "web.local", "type": "A", "value": "10.0.1.5" }
+  ],
+  "routes": [
+    { "dest": "10.0.1.0/24", "gateway": "10.0.1.254", "iface": "eth1" },
+    { "dest": "10.0.2.0/24", "gateway": "10.0.2.254", "iface": "eth2" }
+  ],
+  "firewall": [
+    { "id": 1, "action": "deny", "protocol": "TCP", "src": "0.0.0.0/0", "dstPort": "443" }
+  ]
+}

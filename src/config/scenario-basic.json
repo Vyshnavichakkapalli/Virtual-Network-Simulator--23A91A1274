@@ -1,0 +1,15 @@
+{
+  "dns": [
+    { "name": "example.local", "type": "A", "value": "10.0.1.5" },
+    { "name": "alias.local", "type": "CNAME", "value": "example.local" }
+  ],
+  "routes": [
+    { "dest": "10.0.0.0/24", "gateway": "10.0.0.1", "iface": "eth0" },
+    { "dest": "10.0.1.0/24", "gateway": "10.0.1.1", "iface": "eth1" },
+    { "dest": "0.0.0.0/0", "gateway": "10.0.0.254", "iface": "eth0" }
+  ],
+  "firewall": [
+    { "id": 1, "action": "allow", "protocol": "TCP", "src": "0.0.0.0/0", "dstPort": "1-65535" },
+    { "id": 2, "action": "deny", "protocol": "TCP", "src": "10.0.2.0/24", "dstPort": "22" }
+  ]
+}
